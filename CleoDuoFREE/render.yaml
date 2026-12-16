@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: clipduo-free
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    autoDeployTrigger: "off"
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: SUPPORT
+        sync: false
+      - key: DATABASE_URL
+        sync: false

@@ -1,0 +1,20 @@
+name: ClipDuo hourly tasks
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  schedule:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    env:
+      SITE: ${{ vars.CLIPDUO_URL }}
+      KEY: ${{ secrets.SCHEDULE_SECRET }}
+    steps:
+      - name: Run due posts and reminders
+        run: |
+          set -eu
+          [[ "$SITE" =~ ^https://[a-zA-Z0-9-]+\.onrender\.com$ ]]
+          test "${#KEY}" -ge 24
+          curl --silent --show-error --fail --retry 1 --max-time 100 -X POST -H "Authorization: Bearer $KEY" "$SITE/schedule"
